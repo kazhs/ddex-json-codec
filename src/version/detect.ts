@@ -14,7 +14,7 @@ export function detectVersion(xml: string): ErnVersion {
   const head = xml.slice(0, 1024);
 
   // 1. namespace URI から検出
-  const nsMatch = head.match(/xmlns(?::\w+)?=["']http:\/\/(?:service\.)?ddex\.net\/xml\/(ern\/\d+)/i);
+  const nsMatch = head.match(/xmlns(?::[\w.-]+)?\s*=\s*["']http:\/\/(?:service\.)?ddex\.net\/xml\/(ern\/\d+)/i);
   if (nsMatch) {
     const versionId = nsMatch[1];
     const version = NAMESPACE_VERSION_MAP.get(versionId);
@@ -22,7 +22,7 @@ export function detectVersion(xml: string): ErnVersion {
   }
 
   // 2. MessageSchemaVersionId 属性から検出
-  const schemaMatch = head.match(/MessageSchemaVersionId=["']([^"']+)["']/);
+  const schemaMatch = head.match(/MessageSchemaVersionId\s*=\s*["']([^"']+)["']/);
   if (schemaMatch) {
     const raw = schemaMatch[1]
       .trim()
