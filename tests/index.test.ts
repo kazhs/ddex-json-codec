@@ -22,6 +22,16 @@ describe('detectVersion', () => {
     expect(detectVersion(xml)).toBe('4.3');
   });
 
+  test('should allow whitespace around the namespace assignment and punctuation in prefixes', () => {
+    const xml = '<ern-v4.3:NewReleaseMessage xmlns:ern-v4.3 = "http://ddex.net/xml/ern/43"/>';
+    expect(detectVersion(xml)).toBe('4.3');
+  });
+
+  test('should allow whitespace around the schema version assignment', () => {
+    const xml = "<NewReleaseMessage MessageSchemaVersionId = 'ern/382'/>";
+    expect(detectVersion(xml)).toBe('3.8.2');
+  });
+
   test('should throw on unrecognized version', () => {
     expect(() => detectVersion('<foo/>')).toThrow();
   });
